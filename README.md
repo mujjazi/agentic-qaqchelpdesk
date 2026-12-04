@@ -1,7 +1,6 @@
 # QA/QC Helpdesk: Agentic Testing Community
 
 [![Quality Checks](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml)
-[![Markdown Style: markdownlint](https://img.shields.io/badge/markdown-markdownlint-blue)](https://github.com/DavidAnson/markdownlint)
 
 Welcome! 👋 This is a community platform where QA professionals practice
 **Agentic Testing**: using AI agents to explore applications and draft tests,

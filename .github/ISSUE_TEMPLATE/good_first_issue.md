@@ -2,7 +2,7 @@
 name: Good first issue
 about: A beginner-friendly task for new volunteers
 title: "[Good First Issue]: "
-labels: good first issue
+labels: good first issue, needs-triage
 assignees: ""
 ---
 

@@ -1,0 +1,38 @@
+name: Sync Labels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/labels.yml]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync-labels:
+    runs-on: ubuntu-latest
+    steps:
+      # This repo uses SHA-256 git objects, which actions/checkout doesn't
+      # support yet, so we check out the code with plain git commands.
+      - name: Check out repository
+        run: |
+          git clone --no-checkout --depth 1 \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+
+      - name: Create or update labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(yq 'length' .github/labels.yml)
+          for i in $(seq 0 $((count - 1))); do
+            name=$(yq -r ".[$i].name" .github/labels.yml)
+            color=$(yq -r ".[$i].color" .github/labels.yml)
+            description=$(yq -r ".[$i].description" .github/labels.yml)
+            echo "Syncing label: $name"
+            gh label create "$name" --color "$color" --description "$description" --force
+          done

@@ -2,7 +2,7 @@
 name: Bug report
 about: Report something that does not work as described in the spec
 title: "[Bug]: "
-labels: bug
+labels: bug, needs-triage
 assignees: ""
 ---
 

@@ -30,7 +30,7 @@ free packs.
 
 Found a bug in the practice app? Read
 [How to Report a Bug](docs/how-to-report-a-bug.md), then use the **Bug report**
-issue template.
+issue template. A maintainer will [label](docs/labels.md) it.
 
 ## Claiming an Issue
 

@@ -1,0 +1,111 @@
+# Issue and pull request labels.
+# To apply changes: Actions tab → "Sync Labels" → Run workflow.
+# Learn more: docs/labels.md
+
+# Type
+- name: bug
+  color: d73a4a
+  description: The app doesn't behave as described in the spec
+- name: enhancement
+  color: a2eeef
+  description: New feature or improvement
+- name: documentation
+  color: 0075ca
+  description: Improvements or additions to documentation
+- name: question
+  color: d876e3
+  description: Further information is requested
+- name: spec-gap
+  color: fbca04
+  description: The spec is unclear, missing or contradicts itself
+- name: challenge-submission
+  color: 5319e7
+  description: Test cases or results submitted for a challenge
+
+# Track
+- name: qa
+  color: 1d76db
+  description: "Track: testing, test design and validating agent output"
+- name: dev
+  color: 1d76db
+  description: "Track: app code, sandbox and automation"
+- name: docs
+  color: 1d76db
+  description: "Track: tutorials, guides and challenges"
+- name: agent-ops
+  color: 1d76db
+  description: "Track: prompts, agent evaluation and failure modes"
+
+# Testing area
+- name: functional
+  color: c5def5
+  description: Features and business rules
+- name: api
+  color: c5def5
+  description: REST API behavior
+- name: ui
+  color: c5def5
+  description: User interface behavior
+- name: security
+  color: c5def5
+  description: Authentication, access control and input handling
+- name: accessibility
+  color: c5def5
+  description: Keyboard, screen reader and WCAG issues
+- name: usability
+  color: c5def5
+  description: Confusing or hard-to-use behavior
+- name: performance
+  color: c5def5
+  description: Speed and load issues
+
+# Severity
+- name: "severity: critical"
+  color: b60205
+  description: Security problem, data loss or core feature completely broken
+- name: "severity: high"
+  color: d93f0b
+  description: Major feature broken with no easy workaround
+- name: "severity: medium"
+  color: fbca04
+  description: Works incorrectly but has a workaround
+- name: "severity: low"
+  color: 0e8a16
+  description: Cosmetic or minor problem
+
+# Agent workflow
+- name: agent-drafted
+  color: 7057ff
+  description: An AI agent drafted part of this
+- name: needs-qa-validation
+  color: e99695
+  description: AI-generated tests waiting for QA validation
+- name: qa-validated
+  color: 0e8a16
+  description: A QA reviewer validated this
+
+# Status
+- name: needs-triage
+  color: ededed
+  description: New, waiting for a maintainer to review
+- name: good first issue
+  color: 7057ff
+  description: Good for newcomers
+- name: help wanted
+  color: 008672
+  description: Extra attention is needed
+- name: blocked
+  color: b60205
+  description: Waiting on something else
+- name: duplicate
+  color: cfd3d7
+  description: This issue or pull request already exists
+- name: not-a-bug
+  color: ffffff
+  description: Works as described in the spec
+- name: invalid
+  color: e4e669
+  description: This doesn't seem right
+- name: wontfix
+  color: ffffff
+  description: This will not be worked on
