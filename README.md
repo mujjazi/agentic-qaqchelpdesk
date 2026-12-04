@@ -1,4 +1,4 @@
-# Agentic Testing Community
+# QA/QC Helpdesk: Agentic Testing Community
 
 [![Markdown Lint](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml)
 [![Markdown Style: markdownlint](https://img.shields.io/badge/markdown-markdownlint-blue)](https://github.com/DavidAnson/markdownlint)
@@ -8,7 +8,18 @@ Welcome! 👋 This is a community platform where QA professionals practice
 while relying on human judgment to validate quality.
 
 Whether you are new to test automation or an experienced QA lead, you can learn,
-practice, and contribute here.
+practice, and contribute here. Everything is free.
+
+## What You'll Learn
+
+| Area | Skills |
+|---|---|
+| 🧪 **Testing** | Test design, functional and non-functional testing, API testing, bug reporting |
+| 🌐 **Open source and GitHub** | Issues, forks, branches, pull requests, code reviews |
+| 🤖 **Working with AI agents** | Prompting agents, spotting their mistakes, validating their output |
+
+New to GitHub? Start with [GitHub Basics](docs/github-basics.md). Need an AI
+tool? See [Free AI Tools](docs/ai-tools.md), including free packs for students.
 
 ## Why Agentic Testing?
 
@@ -33,7 +44,8 @@ login, roles, tickets, comments and a dashboard.
 
    Click the button, wait for the codespace to start, and the app opens in a
    new browser tab. You get your own private copy, so you can't break anyone
-   else's data.
+   else's data. Codespaces is free within your GitHub account's monthly
+   allowance. Stop your codespace when you're done to save hours.
 
    **Or run it on your computer.** You need [Node.js](https://nodejs.org/) 26 or newer. No other dependencies.
 
@@ -57,7 +69,8 @@ login, roles, tickets, comments and a dashboard.
 
    Read the [product spec](docs/SPEC.md), then pick a challenge, starting with
    [Challenge 01](docs/challenge-01-login-tickets.md). Give the relevant spec
-   sections to your AI agent and ask it to draft test cases.
+   sections to your AI agent and ask it to draft test cases. Any agent works,
+   including [free ones](docs/ai-tools.md).
 
 3. **Validate the tests**
 
@@ -68,8 +81,10 @@ login, roles, tickets, comments and a dashboard.
 
 4. **Report bugs and submit a pull request**
 
-   Open a GitHub issue for each bug you find, then open a PR with your test
-   cases. Add the `agent-drafted` label if an AI agent helped.
+   Open a GitHub issue for each bug you find (see
+   [How to Report a Bug](docs/how-to-report-a-bug.md)), then open a PR with
+   your test cases. Tick the AI agent box in the PR checklist if an agent
+   helped.
 
 ## Repository Layout
 
@@ -77,12 +92,13 @@ login, roles, tickets, comments and a dashboard.
 app/src/       Backend API (Node.js, no dependencies)
 app/public/    Frontend (HTML, CSS, JavaScript)
 docs/SPEC.md   How the app should behave (the test oracle)
-docs/          Challenges
+docs/          Challenges and guides
 challenges/    Volunteer submissions
 ```
 
 ## Getting Involved
 
+- See the [Roadmap](ROADMAP.md) for upcoming functional and non-functional testing challenges.
 - Read the [Contributing Guide](CONTRIBUTING.md).
 - Look for issues labeled `good first issue`.
 - Found a bug in the app? That's the point! Report it with the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).

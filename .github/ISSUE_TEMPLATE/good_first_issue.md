@@ -13,7 +13,7 @@ Describe what this task should achieve and why it matters.
 ## Steps to Complete
 
 1. Comment on this issue to claim it.
-2. Read the [Contributing Guide](../../CONTRIBUTING.md).
+2. Read the [Contributing Guide](https://github.com/mujjazi/agentic-qaqchelpdesk/blob/main/CONTRIBUTING.md).
 3. ...
 4. Open a pull request and complete the checklist.
 
