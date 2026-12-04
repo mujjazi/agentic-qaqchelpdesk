@@ -1,13 +1,16 @@
 {
   "name": "QA/QC Helpdesk Sandbox",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
-  "forwardPorts": [3000],
+  "forwardPorts": [
+    3000
+  ],
   "portsAttributes": {
     "3000": {
       "label": "QA Helpdesk App",
       "onAutoForward": "openBrowser"
     }
   },
+  "postCreateCommand": "npm install",
   "postAttachCommand": "npm start",
   "customizations": {
     "vscode": {
@@ -18,7 +21,9 @@
       ]
     },
     "codespaces": {
-      "openFiles": ["docs/SPEC.md"]
+      "openFiles": [
+        "docs/SPEC.md"
+      ]
     }
   }
 }

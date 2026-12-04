@@ -51,7 +51,8 @@ Please work on only one or two issues at a time.
    ```
 
 2. Make your changes.
-3. Test your changes locally.
+3. Test your changes locally. Run `npm install` once to turn on the automatic
+   [quality checks](docs/quality-checks.md), or run `npm run lint` at any time.
 4. If you used an AI agent, review all of its output yourself.
 5. Commit with a clear message.
 6. Push your branch and open a pull request.

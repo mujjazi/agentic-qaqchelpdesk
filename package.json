@@ -5,10 +5,16 @@
   "description": "A practice helpdesk app for agentic testing challenges",
   "main": "app/src/server.js",
   "scripts": {
-    "start": "node app/src/server.js"
+    "start": "node app/src/server.js",
+    "lint": "prek run --all-files",
+    "prepare": "prek install || true"
   },
   "engines": {
     "node": ">=26"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@j178/prek": "^0.6.0",
+    "markdownlint-cli2": "^0.24.2"
+  }
 }

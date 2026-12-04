@@ -1,6 +1,6 @@
 # QA/QC Helpdesk: Agentic Testing Community
 
-[![Markdown Lint](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml)
+[![Quality Checks](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml)
 [![Markdown Style: markdownlint](https://img.shields.io/badge/markdown-markdownlint-blue)](https://github.com/DavidAnson/markdownlint)
 
 Welcome! 👋 This is a community platform where QA professionals practice
@@ -93,6 +93,7 @@ app/src/       Backend API (Node.js, no dependencies)
 app/public/    Frontend (HTML, CSS, JavaScript)
 docs/SPEC.md   How the app should behave (the test oracle)
 docs/          Challenges and guides
+.pre-commit-config.yaml  Automatic quality checks (prek)
 challenges/    Volunteer submissions
 ```
 
@@ -100,6 +101,7 @@ challenges/    Volunteer submissions
 
 - See the [Roadmap](ROADMAP.md) for upcoming functional and non-functional testing challenges.
 - Read the [Contributing Guide](CONTRIBUTING.md).
+- Learn how our automated [Quality Checks](docs/quality-checks.md) work.
 - Look for issues labeled `good first issue`.
 - Found a bug in the app? That's the point! Report it with the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
 
