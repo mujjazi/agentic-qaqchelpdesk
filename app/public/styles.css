@@ -1,0 +1,18 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f3a5f; color: #fff; }
+header h1 { margin: 0; font-size: 1.3rem; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+form { display: grid; gap: 10px; background: #fff; padding: 16px; border-radius: 8px; max-width: 480px; }
+label { display: grid; gap: 4px; font-size: 0.9rem; }
+input, select, textarea, button { font: inherit; padding: 6px 8px; }
+button { cursor: pointer; }
+.error { color: #b00020; min-height: 1em; }
+.filters { display: flex; gap: 8px; margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e3e3; }
+.pager { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
+#stats { display: flex; gap: 16px; margin-bottom: 16px; }
+.stat { background: #fff; padding: 12px 16px; border-radius: 8px; }
+#ticket-detail { background: #fff; padding: 16px; border-radius: 8px; margin-top: 16px; }
+.comment { border-top: 1px solid #eee; padding: 8px 0; }
+.priority-critical { color: #b00020; font-weight: bold; }

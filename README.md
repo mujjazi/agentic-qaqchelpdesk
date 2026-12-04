@@ -1,0 +1,94 @@
+# Agentic Testing Community
+
+[![Markdown Lint](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/markdown-lint.yml)
+[![Markdown Style: markdownlint](https://img.shields.io/badge/markdown-markdownlint-blue)](https://github.com/DavidAnson/markdownlint)
+
+Welcome! 👋 This is a community platform where QA professionals practice
+**Agentic Testing**: using AI agents to explore applications and draft tests,
+while relying on human judgment to validate quality.
+
+Whether you are new to test automation or an experienced QA lead, you can learn,
+practice, and contribute here.
+
+## Why Agentic Testing?
+
+AI agents can speed up test design and automation. They can also produce tests
+that look correct but miss risks, assert the wrong behavior, or create false
+confidence. This community focuses on the skill that matters most: **working
+with agents while keeping humans accountable for quality**.
+
+## The Day-1 User Journey
+
+Our practice app is the **QA/QC Helpdesk**, a small support-ticket system with
+login, roles, tickets, comments and a dashboard.
+
+> ⚠️ The app contains **intentional bugs**. Your job is to find them with the help
+> of an AI agent, and to prove which ones are real.
+
+1. **Run the sample app**
+
+   **Easiest: GitHub Codespaces (no setup needed)**
+
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mujjazi/agentic-qaqchelpdesk)
+
+   Click the button, wait for the codespace to start, and the app opens in a
+   new browser tab. You get your own private copy, so you can't break anyone
+   else's data.
+
+   **Or run it on your computer.** You need [Node.js](https://nodejs.org/) 26 or newer. No other dependencies.
+
+   ```bash
+   git clone https://github.com/mujjazi/agentic-qaqchelpdesk.git
+   cd agentic-qaqchelpdesk
+   npm start
+   ```
+
+   Or with Docker:
+
+   ```bash
+   docker build -t qa-helpdesk .
+   docker run -p 3000:3000 qa-helpdesk
+   ```
+
+   Open <http://localhost:3000>. Test accounts are listed in the
+   [spec](docs/SPEC.md#test-accounts).
+
+2. **Use an agent to generate tests**
+
+   Read the [product spec](docs/SPEC.md), then pick a challenge, starting with
+   [Challenge 01](docs/challenge-01-login-tickets.md). Give the relevant spec
+   sections to your AI agent and ask it to draft test cases.
+
+3. **Validate the tests**
+
+   - Compare every test case against the spec, not against what the app does.
+   - Remove weak, duplicated or misleading tests.
+   - Add edge cases the agent missed.
+   - Run the tests and record pass or fail.
+
+4. **Report bugs and submit a pull request**
+
+   Open a GitHub issue for each bug you find, then open a PR with your test
+   cases. Add the `agent-drafted` label if an AI agent helped.
+
+## Repository Layout
+
+```text
+app/src/       Backend API (Node.js, no dependencies)
+app/public/    Frontend (HTML, CSS, JavaScript)
+docs/SPEC.md   How the app should behave (the test oracle)
+docs/          Challenges
+challenges/    Volunteer submissions
+```
+
+## Getting Involved
+
+- Read the [Contributing Guide](CONTRIBUTING.md).
+- Look for issues labeled `good first issue`.
+- Found a bug in the app? That's the point! Report it with the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
+
+## Community Principles
+
+- Learn openly and help others learn.
+- Treat AI output as a draft, not as proof.
+- Keep human review and QA validation at the center of every contribution.

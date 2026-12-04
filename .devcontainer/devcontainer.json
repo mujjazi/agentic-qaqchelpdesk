@@ -1,0 +1,24 @@
+{
+  "name": "QA/QC Helpdesk Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "QA Helpdesk App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postAttachCommand": "npm start",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "humao.rest-client",
+        "ms-playwright.playwright",
+        "DavidAnson.vscode-markdownlint"
+      ]
+    },
+    "codespaces": {
+      "openFiles": ["docs/SPEC.md"]
+    }
+  }
+}
