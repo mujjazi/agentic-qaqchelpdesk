@@ -1,7 +1,5 @@
 const state = { token: localStorage.getItem("token"), user: JSON.parse(localStorage.getItem("user") || "null"), page: 1 };
-
 const $ = (id) => document.getElementById(id);
-
 async function api(path, options = {}) {
   const res = await fetch(`/api${path}`, {
     ...options,
@@ -11,13 +9,11 @@ async function api(path, options = {}) {
   const text = await res.text();
   return { status: res.status, data: text ? JSON.parse(text) : null };
 }
-
 function formatDate(iso) {
   const d = new Date(iso);
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth())}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
-
 function showApp() {
   const loggedIn = Boolean(state.token && state.user);
   $("login-view").hidden = loggedIn;
@@ -29,7 +25,6 @@ function showApp() {
     loadTickets();
   }
 }
-
 async function loadStats() {
   const { data } = await api("/stats");
   if (!data) return;
@@ -38,7 +33,6 @@ async function loadStats() {
     <div class="stat">Open: <strong data-testid="stat-open">${data.open}</strong></div>
     <div class="stat">Critical: <strong data-testid="stat-critical">${data.critical}</strong></div>`;
 }
-
 async function loadTickets() {
   const params = new URLSearchParams({ page: state.page, search: $("search").value, status: $("status-filter").value });
   const { data } = await api(`/tickets?${params}`);
@@ -60,7 +54,6 @@ async function loadTickets() {
   $("prev-page").disabled = data.page <= 1;
   document.querySelectorAll(".view-btn").forEach((btn) => btn.addEventListener("click", () => showTicket(btn.dataset.id)));
 }
-
 async function showTicket(id, scrollToDetail = true) {
   const { data: t } = await api(`/tickets/${id}`);
   if (!t) return;
@@ -93,12 +86,10 @@ async function showTicket(id, scrollToDetail = true) {
       <textarea id="comment-text" data-testid="comment-text" placeholder="Add a comment"></textarea>
       <button type="submit" data-testid="add-comment">Add comment</button>
     </form>`;
-
   if (scrollToDetail) {
     detail.scrollIntoView({ behavior: "smooth", block: "start" });
     detail.focus({ preventScroll: true });
   }
-
   if (staff) {
     $("save-status").addEventListener("click", async () => {
       const res = await api(`/tickets/${t.id}`, { method: "PATCH", body: { status: $("new-status").value } });
@@ -120,14 +111,11 @@ async function showTicket(id, scrollToDetail = true) {
     else refresh(t.id);
   });
 }
-
 function refresh(ticketId) {
   loadStats();
   loadTickets();
   if (ticketId) showTicket(ticketId, false);
 }
-
-
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("login-error").textContent = "";
@@ -145,7 +133,6 @@ $("login-form").addEventListener("submit", async (e) => {
   localStorage.setItem("user", JSON.stringify(data.user));
   showApp();
 });
-
 $("logout-btn").addEventListener("click", async () => {
   await api("/logout", { method: "POST" });
   localStorage.clear();
@@ -153,7 +140,6 @@ $("logout-btn").addEventListener("click", async () => {
   state.user = null;
   showApp();
 });
-
 $("ticket-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("ticket-error").textContent = "";
@@ -174,7 +160,6 @@ $("ticket-form").addEventListener("submit", async (e) => {
   state.page = 1;
   refresh();
 });
-
 $("search").addEventListener("input", () => {
   state.page = 1;
   loadTickets();
@@ -191,5 +176,4 @@ $("next-page").addEventListener("click", () => {
   state.page += 1;
   loadTickets();
 });
-
 showApp();
