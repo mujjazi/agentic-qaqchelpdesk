@@ -6,9 +6,11 @@
   "main": "app/src/server.js",
   "scripts": {
     "start": "node app/src/server.js",
+    "test": "node --test app/test/*-test.js",
     "lint": "prek run --all-files",
     "prepare": "prek install || true"
   },
+
   "engines": {
     "node": ">=26"
   },
