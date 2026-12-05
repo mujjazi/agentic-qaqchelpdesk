@@ -1,6 +1,6 @@
 # QA/QC Helpdesk: Agentic Testing Community
 
-[![Quality Checks](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/mujjazi/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml)
+[![Quality Checks](https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml)
 
 Welcome! 👋 This is a community platform where QA professionals practice
 **Agentic Testing**: using AI agents to explore applications and draft tests,
@@ -39,7 +39,7 @@ login, roles, tickets, comments and a dashboard.
 
    **Easiest: GitHub Codespaces (no setup needed)**
 
-   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mujjazi/agentic-qaqchelpdesk)
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/qaqc-helpdesk/agentic-qaqchelpdesk)
 
    Click the button, wait for the codespace to start, and the app opens in a
    new browser tab. You get your own private copy, so you can't break anyone
@@ -49,7 +49,7 @@ login, roles, tickets, comments and a dashboard.
    **Or run it on your computer.** You need [Node.js](https://nodejs.org/) 26 or newer. No other dependencies.
 
    ```bash
-   git clone https://github.com/mujjazi/agentic-qaqchelpdesk.git
+   git clone https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk.git
    cd agentic-qaqchelpdesk
    npm start
    ```

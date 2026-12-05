@@ -6,7 +6,7 @@ labels: bug, needs-triage
 assignees: ""
 ---
 
-<!-- New to bug reports? Read https://github.com/mujjazi/agentic-qaqchelpdesk/blob/main/docs/how-to-report-a-bug.md first. -->
+<!-- New to bug reports? Read https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/blob/main/docs/how-to-report-a-bug.md first. -->
 
 ## Description
 
@@ -14,7 +14,7 @@ A clear and concise description of the bug.
 
 ## Spec Reference
 
-Which rule in [docs/SPEC.md](https://github.com/mujjazi/agentic-qaqchelpdesk/blob/main/docs/SPEC.md) is broken? Write "Not covered
+Which rule in [docs/SPEC.md](https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/blob/main/docs/SPEC.md) is broken? Write "Not covered
 by the spec" if it isn't.
 
 ## Steps to Reproduce
