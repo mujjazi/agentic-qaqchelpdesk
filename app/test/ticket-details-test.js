@@ -28,7 +28,7 @@ function createMockElement(id) {
   };
 }
 
-function loadAppContext() {
+function loadAppContext(reducedMotion = false) {
   const elements = new Map();
   const getEl = (id) => {
     if (!elements.has(id)) elements.set(id, createMockElement(id));
@@ -81,6 +81,9 @@ function loadAppContext() {
     String,
     Boolean,
     JSON,
+    window: {
+      matchMedia: () => ({ matches: reducedMotion }),
+    },
   };
 
   const appCode = fs.readFileSync(path.join(__dirname, "..", "public", "app.js"), "utf8");
@@ -98,6 +101,14 @@ describe("Ticket detail view accessibility and scrolling (#1)", () => {
     assert.equal(detail.hidden, false);
     assert.deepEqual({ ...detail.scrolledWith }, { behavior: "smooth", block: "start" });
     assert.deepEqual({ ...detail.focusedWith }, { preventScroll: true });
+  });
+
+  it("uses non-animated scrolling when reduced motion is requested", async () => {
+    const { sandbox, elements } = loadAppContext(true);
+    await sandbox.showTicket(1);
+
+    const detail = elements.get("ticket-detail");
+    assert.deepEqual({ ...detail.scrolledWith }, { behavior: "auto", block: "start" });
   });
 
   it("does not re-scroll when refresh() updates an already-open ticket", async () => {
