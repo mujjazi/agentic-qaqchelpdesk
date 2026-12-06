@@ -1,5 +1,5 @@
 {
-  "name": "QA/QC Helpdesk Sandbox",
+  "name": "qa2ai sandbox",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
   "forwardPorts": [
     3000

@@ -64,8 +64,8 @@ You can do most steps in the browser, without installing anything.
 2. Fork the repo, then clone **your fork**:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/agentic-qaqchelpdesk.git
-   cd agentic-qaqchelpdesk
+   git clone https://github.com/YOUR-USERNAME/qa2ai.git
+   cd qa2ai
    ```
 
 3. Follow steps 3–6 from Option A. Run the app with `npm start`.
