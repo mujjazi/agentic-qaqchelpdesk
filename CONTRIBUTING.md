@@ -42,6 +42,40 @@ issue template. A maintainer will [label](docs/labels.md) it.
 
 Please work on only one or two issues at a time.
 
+## Ideas Welcome
+
+The practice app has no proper tests, checks or automation on purpose. Building
+them is part of the project. You don't need an assigned issue to suggest
+something: open an issue with the **Idea** template, and admins will decide
+whether to pursue it.
+
+Ideas we'd love to see:
+
+- **Automated tests:** UI, API and unit tests
+- **Agent skills:** reusable instructions that help an AI agent review a PR,
+  write test cases from the spec or check the spec for gaps
+- **GitHub Actions and status checks:** tests, linters or reviews that run on
+  every pull request
+- **Agentic checks:** ways to evaluate how well an agent drafts tests
+- **Docs, code and test improvements**, and new features for the app
+
+### Ground Rules
+
+- **Automation (`.github/`)** gets extra review. Use minimal permissions, don't
+  use `pull_request_target`, pin action versions, and never add secrets or API
+  keys to the repo or to a workflow.
+- **Agents in CI** don't run on contributors' pull requests until admins have
+  agreed how to do it safely. Propose it in an issue first.
+- **Agent skills** must not contain secrets or personal data. Suggest where
+  they should live in the issue before opening a PR.
+- **Deliberate bugs:** the app contains planted bugs for others to find. If you
+  want to fix a bug, comment on its issue first. Maintainers may keep some bugs
+  in place for other learners, and will tell you.
+- **Tests describe the spec,** not whatever the app does today. A test that only
+  confirms a bug is wrong.
+- **One idea per issue,** and small pull requests. Say in the PR if an AI agent
+  helped.
+
 ## Making a Contribution
 
 1. Fork the repository and create a branch:

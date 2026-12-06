@@ -103,6 +103,8 @@ challenges/    Volunteer submissions
 - Read the [Contributing Guide](CONTRIBUTING.md).
 - Learn how our automated [Quality Checks](docs/quality-checks.md) work.
 - Look for issues labeled `good first issue`.
+- Have an idea for tests, agent skills, GitHub Actions or checks? See
+  [Ideas Welcome](CONTRIBUTING.md#ideas-welcome) and open an **Idea** issue.
 - Found a bug in the app? That's the point! Report it with the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md).
 
 ## Community Principles
