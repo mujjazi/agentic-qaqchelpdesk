@@ -95,6 +95,8 @@ docs/SPEC.md   How the app should behave (the test oracle)
 docs/          Challenges and guides
 .pre-commit-config.yaml  Automatic quality checks (prek)
 challenges/    Volunteer submissions
+contributors/  Introduce yourself here (your first PR)
+prompts/       Shared AI prompts and what they got wrong
 ```
 
 ## Getting Involved
@@ -102,6 +104,8 @@ challenges/    Volunteer submissions
 - See the [Roadmap](ROADMAP.md) for upcoming functional and non-functional testing challenges.
 - Read the [Contributing Guide](CONTRIBUTING.md).
 - Learn how our automated [Quality Checks](docs/quality-checks.md) work.
+- New here? Add your intro in [contributors/](contributors/README.md) as your
+  first pull request.
 - Look for issues labeled `good first issue`.
 - Have an idea for tests, agent skills, GitHub Actions or checks? See
   [Ideas Welcome](CONTRIBUTING.md#ideas-welcome) and open an **Idea** issue.
