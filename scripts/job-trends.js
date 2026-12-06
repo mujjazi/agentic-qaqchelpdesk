@@ -23,6 +23,8 @@ const API = "https://www.arbeitnow.com/api/job-board-api";
 const MAX_PAGES = 8;
 const MIN_SAMPLE = 10;
 const OUTPUT = "job-trends-report.md";
+const ISSUES_OUTPUT = "challenge-issues.json";
+const MAX_ISSUES = 3;
 
 const TITLE_MATCH =
   /\b(qa|sdet|qe|tester|test automation|software test|test engineer|quality assurance|quality engineer|testautomatisierung|softwaretest)\b/i;
@@ -39,11 +41,11 @@ const SKILLS = {
   "Python": [/\bpython\b/, "Write API tests in Python"],
   "Java": [/\bjava\b(?!script)/, "Write API tests in Java"],
   "JavaScript/TypeScript": [/\bjavascript\b|\btypescript\b/, "Write tests in TypeScript"],
-  "SQL / databases": [/\bsql\b|\bdatabase/, "Check data integrity in the database (after the SQLite move)"],
+  "SQL / databases": [/\bsql\b|\bdatabase/, "Check that ticket data stays consistent: IDs, counts and statuses"],
   "Docker": [/\bdocker\b|\bkubernetes\b|\bk8s\b/, "Run the app and tests in containers"],
   "Performance testing": [/\bjmeter\b|\bk6\b|\bgatling\b|\bperformance test|\bload test/, "Load test the ticket search with a large data set"],
   "Accessibility": [/\baccessibility\b|\bwcag\b|\ba11y\b/, "Run an accessibility audit with keyboard and a screen reader"],
-  "Security testing": [/\bsecurity test|\bpenetration\b|\bowasp\b/, "Find access-control and input-handling bugs safely"],
+  "Security testing": [/\bsecurity test|\bpenetration\b|\bowasp\b/, "Test roles, permissions and input handling in a safe sandbox"],
   "Mobile testing": [/\bappium\b|\bmobile test|\bandroid\b|\bios\b/, "Test the app on mobile screen sizes"],
   "BDD / Cucumber": [/\bcucumber\b|\bbdd\b|\bgherkin\b/, "Turn spec rules into Gherkin scenarios"],
   "Test strategy / ISTQB": [/\bistqb\b|\btest strateg|\btest plan|\btest concept\b/, "Write a test plan from the spec"],
@@ -121,14 +123,74 @@ function buildReport({ scanned, qaCount, rows }, date) {
   return lines.join("\n");
 }
 
+function slugify(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// One issue per top skill, so volunteers can pick the idea they like.
+// Only counts and our own fixed text are used. Nothing comes from posting text.
+function buildIssues({ qaCount, rows }, date) {
+  const month = date.slice(0, 7);
+  return rows
+    .filter((r) => r.count > 0)
+    .slice(0, MAX_ISSUES)
+    .map((r) => {
+      const share = qaCount ? Math.round((r.count / qaCount) * 100) : 0;
+      const slug = slugify(r.skill);
+      const body = [
+        "## Why this challenge",
+        "",
+        `${r.count} of ${qaCount} recent software QA job postings (${share}%) mention **${r.skill}**.`,
+        "This is an aggregate count from public postings. See the monthly job market report for how it was made.",
+        "",
+        "## The idea",
+        "",
+        `${r.idea}.`,
+        "",
+        "## Pick how you want to help",
+        "",
+        "**Option A: write the challenge** (docs track)",
+        "",
+        `1. Copy the layout of \`docs/challenge-01-login-tickets.md\` to \`docs/challenge-${slug}.md\`.`,
+        "2. Use the spec in `docs/SPEC.md` as the test oracle. Pick the sections that fit the idea.",
+        "3. Add a goal, steps, an example agent prompt, what to submit and a definition of done.",
+        "4. Do not say what is wrong with the app. Testers must find that themselves.",
+        "",
+        "**Option B: try it as a tester, with an agent** (QA track)",
+        "",
+        "1. Open the app in Codespaces and give your AI agent the relevant spec sections.",
+        "2. Ask it to draft tests for the idea above, then validate them against the spec.",
+        "3. Report each real bug as a separate issue.",
+        `4. Open a PR adding \`challenges/ideas/${slug}/<your-github-username>.md\` with your tests and an agent review: what the agent got right, wrong and missed.`,
+        "",
+        "## Definition of done",
+        "",
+        "- [ ] Based on the spec, not on how the app currently behaves",
+        "- [ ] A QA reviewer validated any AI-generated content",
+        "- [ ] `npm run lint` passes and the PR checklist is complete",
+        "",
+        "Comment to claim this, then wait to be assigned. Maintainers may close ideas we decide not to pursue.",
+        "",
+        `_Drafted automatically on ${date.slice(0, 10)}. A human reviews the result._`,
+      ].join("\n");
+      return { title: `Challenge idea: ${r.skill} (${month})`, body };
+    });
+}
+
 async function main() {
   const postings = await fetchPostings();
-  const report = buildReport(analyze(postings), new Date().toISOString());
+  const now = new Date().toISOString();
+  const result = analyze(postings);
+  const report = buildReport(result, now);
+  const issues = result.qaCount >= MIN_SAMPLE ? buildIssues(result, now) : [];
   if (process.argv.includes("--print")) {
     console.log(report);
+    console.log(`\n--- ${issues.length} challenge issues would be created:`);
+    for (const i of issues) console.log(`- ${i.title}`);
   } else {
     fs.writeFileSync(OUTPUT, report);
-    console.log(`Wrote ${OUTPUT}`);
+    fs.writeFileSync(ISSUES_OUTPUT, JSON.stringify(issues, null, 2));
+    console.log(`Wrote ${OUTPUT} and ${ISSUES_OUTPUT} (${issues.length} issues)`);
   }
 }
 
@@ -139,4 +201,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { analyze, buildReport, TITLE_MATCH, TITLE_EXCLUDE };
+module.exports = { analyze, buildReport, buildIssues, TITLE_MATCH, TITLE_EXCLUDE };

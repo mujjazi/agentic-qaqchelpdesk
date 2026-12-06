@@ -1,6 +1,6 @@
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
-const { analyze, buildReport } = require("../../scripts/job-trends.js");
+const { analyze, buildReport, buildIssues } = require("../../scripts/job-trends.js");
 
 const postings = [
   { title: "Senior QA Engineer", description: "<p>Playwright, API testing and CI/CD. @everyone [click](http://evil.example)</p>", company_name: "SecretCorp GmbH" },
@@ -34,5 +34,25 @@ describe("job trends report", () => {
   it("warns when the sample is small", () => {
     const report = buildReport(analyze(postings), "2026-12-01T00:00:00Z");
     assert.match(report, /sample is small/);
+  });
+
+  it("creates at most 3 challenge issues, each with options for volunteers", () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({
+      title: "QA Engineer " + i,
+      description: "Playwright Cypress Selenium Python Java sql docker scrum accessibility",
+      company_name: "SecretCorp",
+    }));
+    const issues = buildIssues(analyze(many), "2026-12-01T00:00:00Z");
+    assert.equal(issues.length, 3);
+    for (const issue of issues) {
+      assert.match(issue.title, /^Challenge idea: .+ \(2026-12\)$/);
+      assert.match(issue.body, /Option A: write the challenge/);
+      assert.match(issue.body, /Option B: try it as a tester/);
+      assert.ok(!issue.body.includes("SecretCorp"));
+    }
+  });
+
+  it("creates no challenge issues when nothing matches", () => {
+    assert.equal(buildIssues(analyze([]), "2026-12-01T00:00:00Z").length, 0);
   });
 });
