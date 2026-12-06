@@ -65,3 +65,15 @@ testing areas step by step, so learners can build skills gradually.
 - Testathons: timed team challenges
 - Contributor showcase
 - Prompt library for agentic testing
+
+### Evals (alongside every phase)
+
+Measuring AI agents is part of everything we do. See [Evals](docs/evals.md).
+
+| Stage | What | Status |
+|---|---|---|
+| 1. Eval record | Every AI-assisted contribution says which model it used and how it did | 🔜 Next |
+| 2. Scoring script | Computes precision, recall and false alarms for a submission | 🗓️ Planned |
+| 3. Model comparison | Compare free and paid models on the same challenge, with the cost per real bug | 🗓️ Planned |
+| 4. Re-runs and leaderboard | Re-run each new model on past challenges and publish results | 🗓️ Planned |
+| 5. Routing | Try cheap checks first and stronger models only for hard cases | 🗓️ Planned |

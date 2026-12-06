@@ -16,6 +16,9 @@ AI agents are welcome, but people remain responsible for every contribution.
 3. **Label AI-generated PRs with `agent-drafted`.** If an AI agent drafted any
    part of a pull request, say so in the PR checklist. A maintainer will add
    the label.
+4. **Measure it.** Say how you know the agent was right: include a short
+   [eval record](docs/evals.md) with the model used, what you kept, and what it
+   got wrong.
 
 ## Which AI Tools Can I Use?
 

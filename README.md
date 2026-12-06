@@ -17,6 +17,7 @@ practice, and contribute here. Everything is free.
 | 🧪 **Testing** | Test design, functional and non-functional testing, API testing, bug reporting |
 | 🌐 **Open source and GitHub** | Issues, forks, branches, pull requests, code reviews |
 | 🤖 **Working with AI agents** | Prompting agents, spotting their mistakes, validating their output |
+| 📏 **Evals** | Measuring whether an agent is right: precision, recall, cost and comparing models |
 
 New to GitHub? Start with [GitHub Basics](docs/github-basics.md). Need an AI
 tool? See [Free AI Tools](docs/ai-tools.md), including free packs for students.
@@ -104,6 +105,7 @@ prompts/       Shared AI prompts and what they got wrong
 - See the [Roadmap](ROADMAP.md) for upcoming functional and non-functional testing challenges.
 - Read the [Contributing Guide](CONTRIBUTING.md).
 - Learn how our automated [Quality Checks](docs/quality-checks.md) work.
+- Learn how we measure AI agents: [Evals](docs/evals.md).
 - New here? Add your intro in [contributors/](contributors/README.md) as your
   first pull request.
 - Look for issues labeled `good first issue`.

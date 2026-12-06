@@ -18,6 +18,9 @@
 - name: spec-gap
   color: fbca04
   description: The spec is unclear, missing or contradicts itself
+- name: eval
+  color: 0e8a16
+  description: "Measuring AI agents: scoring, benchmarks and model comparisons"
 - name: challenge-idea
   color: 5319e7
   description: A challenge idea open for volunteers to write or try

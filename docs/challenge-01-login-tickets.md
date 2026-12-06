@@ -30,17 +30,18 @@ validate them against the [spec](SPEC.md), and report the real bugs you find.
 ## What to Submit
 
 - Your final test case list, with each test marked pass or fail.
-- A short **agent review** section:
-  - How many test cases did the agent generate?
-  - How many did you remove or fix, and why?
-  - Which important cases did the agent miss?
+- An **eval record** (see [Evals](evals.md)):
+  - How many test cases did the agent produce, and how many did you keep?
+  - How many real bugs did you find, and how many false alarms?
+  - Which tool and model did you use, and roughly what did it cost?
+  - What did the agent get wrong, invent or miss?
 - Links to the bug issues you opened.
 
 ## Definition of Done
 
 - [ ] Test cases are based on the spec, not on how the app currently behaves.
 - [ ] Every reported bug has clear steps to reproduce and expected vs. actual results.
-- [ ] Your PR has the `agent-drafted` label.
+- [ ] Your PR says if an AI agent helped. A maintainer adds the `agent-drafted` label.
 - [ ] A QA reviewer has validated your submission.
 
 ## Tip
