@@ -117,7 +117,7 @@ function buildReport({ scanned, qaCount, rows }, date) {
   lines.push("- Postings are filtered by title, then matched against a fixed keyword list. No AI was used.");
   lines.push("- Only counts are shown. No posting text, company names or links are copied.");
   lines.push("- Limits: one job board, keyword matching misses synonyms, and the sample is small.");
-  const repo = process.env.GITHUB_REPOSITORY || "qaqc-helpdesk/agentic-qaqchelpdesk";
+  const repo = process.env.GITHUB_REPOSITORY || "qaqc-helpdesk/qa2ai";
   lines.push(`- The script is [\`scripts/job-trends.js\`](https://github.com/${repo}/blob/main/scripts/job-trends.js).`);
   lines.push("");
   return lines.join("\n");
