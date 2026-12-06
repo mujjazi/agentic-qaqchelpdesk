@@ -61,7 +61,7 @@ async function loadTickets() {
   document.querySelectorAll(".view-btn").forEach((btn) => btn.addEventListener("click", () => showTicket(btn.dataset.id)));
 }
 
-async function showTicket(id) {
+async function showTicket(id, scrollToDetail = true) {
   const { data: t } = await api(`/tickets/${id}`);
   if (!t) return;
   const staff = state.user.role !== "user";
@@ -94,6 +94,14 @@ async function showTicket(id) {
       <button type="submit" data-testid="add-comment">Add comment</button>
     </form>`;
 
+  if (scrollToDetail) {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    detail.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+    detail.focus({ preventScroll: true });
+  }
   if (staff) {
     $("save-status").addEventListener("click", async () => {
       const res = await api(`/tickets/${t.id}`, { method: "PATCH", body: { status: $("new-status").value } });
@@ -119,7 +127,7 @@ async function showTicket(id) {
 function refresh(ticketId) {
   loadStats();
   loadTickets();
-  if (ticketId) showTicket(ticketId);
+  if (ticketId) showTicket(ticketId, false);
 }
 
 $("login-form").addEventListener("submit", async (e) => {
