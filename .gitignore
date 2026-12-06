@@ -2,3 +2,6 @@ node_modules/
 test-results/
 playwright-report/
 .env
+job-trends-report.md
+challenge-issues.json
+issue-body.md

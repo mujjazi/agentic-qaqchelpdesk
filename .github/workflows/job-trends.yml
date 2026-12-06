@@ -1,0 +1,72 @@
+name: Job Trends Report
+
+# Once a month (and on demand), drafts a report of the skills that QA job
+# postings ask for, then opens one issue per top skill so volunteers can pick
+# a challenge to write or try. Maintainers close ideas we don't pursue.
+# See scripts/job-trends.js.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  job-trends:
+    runs-on: ubuntu-latest
+    steps:
+      # This repo uses SHA-256 git objects, which actions/checkout doesn't
+      # support yet, so we check out the code with plain git commands.
+      - name: Check out repository
+        run: |
+          git clone --no-checkout --depth 1 \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Draft the report
+        run: node scripts/job-trends.js
+
+      - name: Open the report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Job market skills report: $(date -u +%Y-%m)"
+          existing=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An issue for this month already exists. Skipping."
+            exit 0
+          fi
+          gh issue create \
+            --title "$title" \
+            --body-file job-trends-report.md \
+            --label "agent-drafted" --label "needs-triage" --label "agent-ops"
+
+      - name: Open one issue per challenge idea
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(jq 'length' challenge-issues.json)
+          echo "$count challenge ideas"
+          for i in $(seq 0 $((count - 1))); do
+            title=$(jq -r ".[$i].title" challenge-issues.json)
+            jq -r ".[$i].body" challenge-issues.json > issue-body.md
+            existing=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq 'length')
+            if [ "$existing" != "0" ]; then
+              echo "Already exists: $title"
+              continue
+            fi
+            gh issue create --title "$title" --body-file issue-body.md \
+              --label "challenge-idea" --label "help wanted" --label "agent-drafted" \
+              --label "qa" --label "docs"
+          done
