@@ -1,0 +1,51 @@
+name: Job Trends Report
+
+# Once a month (and on demand), drafts a report of the skills that QA job
+# postings ask for and opens an issue with challenge ideas.
+# Humans decide which ideas to build. See scripts/job-trends.js.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  job-trends:
+    runs-on: ubuntu-latest
+    steps:
+      # This repo uses SHA-256 git objects, which actions/checkout doesn't
+      # support yet, so we check out the code with plain git commands.
+      - name: Check out repository
+        run: |
+          git clone --no-checkout --depth 1 \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --force FETCH_HEAD
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Draft the report
+        run: node scripts/job-trends.js
+
+      - name: Open an issue with the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="Job market skills report: $(date -u +%Y-%m)"
+          existing=$(gh issue list --state all --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An issue for this month already exists. Skipping."
+            exit 0
+          fi
+          gh issue create \
+            --title "$title" \
+            --body-file job-trends-report.md \
+            --label "agent-drafted" --label "needs-triage" --label "agent-ops"
