@@ -1,10 +1,11 @@
-# QA/QC Helpdesk: Agentic Testing Community
+# qa2ai: Agentic Testing Community
 
-[![Quality Checks](https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk/actions/workflows/quality-checks.yml)
+[![Quality Checks](https://github.com/qaqc-helpdesk/qa2ai/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/qaqc-helpdesk/qa2ai/actions/workflows/quality-checks.yml)
 
-Welcome! 👋 This is a community platform where QA professionals practice
-**Agentic Testing**: using AI agents to explore applications and draft tests,
-while relying on human judgment to validate quality.
+Welcome! 👋 **qa2ai** (QA to AI) is a community platform by QA/QC Helpdesk where
+QA professionals practice **Agentic Testing**: using AI agents to explore
+applications and draft tests, while relying on human judgment to validate
+quality.
 
 Whether you are new to test automation or an experienced QA lead, you can learn,
 practice, and contribute here. Everything is free.
@@ -39,7 +40,7 @@ login, roles, tickets, comments and a dashboard.
 
    **Easiest: GitHub Codespaces (no setup needed)**
 
-   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/qaqc-helpdesk/agentic-qaqchelpdesk)
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/qaqc-helpdesk/qa2ai)
 
    Click the button, wait for the codespace to start, and the app opens in a
    new browser tab. You get your own private copy, so you can't break anyone
@@ -49,16 +50,16 @@ login, roles, tickets, comments and a dashboard.
    **Or run it on your computer.** You need [Node.js](https://nodejs.org/) 26 or newer. No other dependencies.
 
    ```bash
-   git clone https://github.com/qaqc-helpdesk/agentic-qaqchelpdesk.git
-   cd agentic-qaqchelpdesk
+   git clone https://github.com/qaqc-helpdesk/qa2ai.git
+   cd qa2ai
    npm start
    ```
 
    Or with Docker:
 
    ```bash
-   docker build -t qa-helpdesk .
-   docker run -p 3000:3000 qa-helpdesk
+   docker build -t qa2ai .
+   docker run -p 3000:3000 qa2ai
    ```
 
    Open <http://localhost:3000>. Test accounts are listed in the
